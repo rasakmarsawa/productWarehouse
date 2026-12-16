@@ -14,7 +14,7 @@ class StoreStockTransactionRequest extends FormRequest
 
     public function rules(): array
     {
-        $type = $this->input('type');
+        $type = $this->input('type', $this->input('correction_type'));
 
         $rules = [
             'idempotency_key' => ['required', 'uuid', Rule::unique('stock_transactions', 'idempotency_key')],
