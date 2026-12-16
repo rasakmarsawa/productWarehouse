@@ -111,8 +111,9 @@
                 ></div>
             </aside>
 
-            <!-- Topbar -->
-            <header class="lg:pl-64 flex-shrink-0 bg-white border-b border-gray-200">
+            <div class="flex-1 flex flex-col min-w-0">
+                <!-- Topbar -->
+                <header class="flex-shrink-0 bg-white border-b border-gray-200">
                 <div class="flex items-center justify-between h-16 px-4">
                     <div class="hidden lg:flex items-center gap-4 text-sm font-medium text-gray-600">
                         <span>{{ Auth::user()->name }}</span>
@@ -164,8 +165,8 @@
                 </div>
             </header>
 
-            <!-- Main Content -->
-            <main class="flex-1 overflow-y-auto p-6 lg:p-8 lg:ml-64">
+                <!-- Main Content -->
+                <main class="flex-1 overflow-y-auto p-6 lg:p-8">
                 <!-- Page Header -->
                 @isset($header)
                     <div class="mb-6">
@@ -178,6 +179,7 @@
                     {{ $slot }}
                 </div>
             </main>
+            </div>
         </div>
     </body>
 </html>
