@@ -106,32 +106,6 @@
                 </div>
             </form>
         </div>
-
-        <!-- 5 Transaksi Terakhir widget -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-200 h-full">
-            <div class="px-6 py-4 border-b border-gray-100">
-                <h3 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
-                    <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 013 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                    {{ __('5 Transaksi Terakhir') }}
-                </h3>
-            </div>
-            <div class="space-y-3">
-                @forelse ($recentTransactions as $tx)
-                    <div class="flex items-center gap-3 border-b border-gray-50 pb-2 last:border-0 px-4 py-2">
-                        <span class="text-xs text-gray-500 w-20">{{ $tx->transaction_date->format('d M Y') }}</span>
-                        <span class="inline-flex px-2 py-0.5 text-[10px] font-semibold leading-full rounded-full {{ $tx->badgeColor() }}">
-                            {{ $tx->label() }}
-                        </span>
-                        <span class="text-xs text-gray-900 w-10 text-right">{{ $tx->quantity }}</span>
-                        <span class="text-xs text-gray-600 truncate">{{ $tx->party_name ?? '-' }}</span>
-                    </div>
-                @empty
-                    <div class="px-4 py-6 text-center text-xs text-gray-500">
-                        {{ __('Belum ada transaksi terbaru.') }}
-                    </div>
-                @endforelse
-            </div>
-        </div>
     </div>
 
     <script>

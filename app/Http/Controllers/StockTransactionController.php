@@ -3,8 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Item;
-use App\Models\StockTransaction;
-use App\Enums\TransactionType;
 use App\Services\StockTransactionService;
 use App\Http\Requests\StoreStockTransactionRequest;
 use Illuminate\Support\Str;
@@ -21,12 +19,8 @@ class StockTransactionController extends Controller
     {
         $items = Item::orderBy('code')->get();
         $preselected = request('item_id');
-        $recentTransactions = StockTransaction::with(['item', 'user'])
-            ->orderByDesc('created_at')
-            ->limit(5)
-            ->get();
 
-        return view('transactions.in', compact('items', 'preselected', 'recentTransactions'));
+        return view('transactions.in', compact('items', 'preselected'));
     }
 
     public function storeIn(StoreStockTransactionRequest $request, StockTransactionService $service)
@@ -38,12 +32,8 @@ class StockTransactionController extends Controller
     {
         $items = Item::orderBy('code')->get();
         $preselected = request('item_id');
-        $recentTransactions = StockTransaction::with(['item', 'user'])
-            ->orderByDesc('created_at')
-            ->limit(5)
-            ->get();
 
-        return view('transactions.out', compact('items', 'preselected', 'recentTransactions'));
+        return view('transactions.out', compact('items', 'preselected'));
     }
 
     public function storeOut(StoreStockTransactionRequest $request, StockTransactionService $service)
@@ -55,12 +45,8 @@ class StockTransactionController extends Controller
     {
         $items = Item::orderBy('code')->get();
         $preselected = request('item_id');
-        $recentTransactions = StockTransaction::with(['item', 'user'])
-            ->orderByDesc('created_at')
-            ->limit(5)
-            ->get();
 
-        return view('transactions.correction', compact('items', 'preselected', 'recentTransactions'));
+        return view('transactions.correction', compact('items', 'preselected'));
     }
 
     public function storeCorrection(StoreStockTransactionRequest $request, StockTransactionService $service)
