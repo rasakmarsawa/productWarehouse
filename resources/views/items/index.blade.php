@@ -25,35 +25,19 @@
                 </div>
 
                 <div class="flex gap-2 sm:shrink-0">
+                    <select name="status" class="pl-3 pr-10 py-2 border border-gray-300 rounded-md leading-5 bg-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        <option value="" {{ request('status') === null ? 'selected' : '' }}>{{ __('Semua Status') }}</option>
+                        <option value="low_stock" {{ request('status') === 'low_stock' ? 'selected' : '' }}>{{ __('Stok Menipis') }}</option>
+                        <option value="out_of_stock" {{ request('status') === 'out_of_stock' ? 'selected' : '' }}>{{ __('Stok Habis') }}</option>
+                    </select>
+
                     <button type="submit"
                             class="px-4 py-2 text-sm font-medium text-white bg-gray-700 border border-transparent rounded-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-gray-600 transition-colors">
                         {{ __('Cari') }}
                     </button>
 
-                    <div class="relative">
-                        <button type="button"
-                                class="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 bg-gray-50 border border-gray-200 rounded-md hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-500 transition-colors">
-                            {{ __('Status') }}
-                            <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                        </button>
-                        <div x-data="{ open: false }" x-show="open" x-transition class="absolute right-0 mt-1 w-48 bg-white rounded-lg shadow-lg border border-gray-100 py-1 z-50">
-                            <form method="GET" class="space-y-0">
-                                <input type="hidden" name="search" value="{{ request('search') }}">
-                                <button type="submit" name="status" value="all"
-                                        class="{{ request('status') !== 'low_stock' && request('status') !== 'out_of_stock' ? 'bg-blue-50 text-blue-700' : 'text-gray-700' }} w-full flex items-center gap-3 px-4 py-2 text-sm rounded-none hover:bg-gray-100 transition-colors">
-                                    {{ __('Semua') }}
-                                </button>
-                                <button type="submit" name="status" value="low_stock"
-                                        class="{{ request('status') === 'low_stock' ? 'bg-blue-50 text-blue-700' : 'text-gray-700' }} w-full flex items-center gap-3 px-4 py-2 text-sm rounded-none hover:bg-gray-100 transition-colors">
-                                    {{ __('Stok Menipis') }}
-                                </button>
-                                <button type="submit" name="status" value="out_of_stock"
-                                        class="{{ request('status') === 'out_of_stock' ? 'bg-blue-50 text-blue-700' : 'text-gray-700' }} w-full flex items-center gap-3 px-4 py-2 text-sm rounded-none hover:bg-gray-100 transition-colors">
-                                    {{ __('Stok Habis') }}
-                                </button>
-                            </form>
-                        </div>
-                    </div>
+                    <a href="{{ route('items.index') }}"
+                       class="text-sm text-gray-600 hover:text-gray-900 transition-colors">{{ __('Reset') }}</a>
                 </div>
             </form>
         </div>
