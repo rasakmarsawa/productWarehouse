@@ -101,7 +101,7 @@ Hasil akhir: **45 tes lulus (100%)**, mencakup 6 skenario penerimaan integritas 
 
 ## Struktur Commit (per Fase)
 
-Semua commit dilakukan di branch pengembangan `dev` (bukan `main`):
+Semua commit dilakukan di branch pengembangan `dev` (bukan `main`), dan telah di-push ke GitHub:
 
 - `feat(db): setup migrations, models, immutability guards, and initial seeder` — Fase 1
 - `feat(tx): implement atomic stock transaction service with idempotency and locking` — Fase 2
@@ -109,19 +109,27 @@ Semua commit dilakukan di branch pengembangan `dev` (bukan `main`):
 - `feat(ledger): add stock in/out and correction forms with double-submit protection` — Fase 4
 - `feat(report): add monthly stock recap report with print view and CSV export` — Fase 5
 - `docs(readme): finalize project documentation and end-to-end verification` — Fase 6
+- `fix(tx): read correction_type in validation request so correction forms trigger notes rule` — Perbaikan bug form koreksi
+- `chore(env): add .env.example template with placeholder values` — Template env
+
+## Tabel Keputusan & Asumsi
+
+| Keputusan | Asumsi / Alasan |
+|---------|----------------|
+| SQLite sebagai database default | Mudah di-install tanpa setup server database eksternal; cukup untuk satu gudang |
+| MySQL/PostgreSQL didukung | Wajib mendukung `SELECT ... FOR UPDATE` dan ACID untuk integritas stok |
+| `current_stock` diinisialisasi `0` pada barang baru | Stok awal hanya diisi melalui transaksi `IN` pertama (Zero Initial Stock Policy) |
+| Transaksi stok immutable | Mencegah manipulasi riwayat; kesalahan diperbaiki via transaksi koreksi baru |
+| Idempotency key (UUID) pada setiap form | Mencegah duplikasi transaksi akibat klik ganda atau jaringan timeout |
+| `lockForUpdate()` pada setiap transaksi | Mencegah race condition (saldo minus) saat transaksi bersamaan |
+| Validasi running balance kronologis | Mencegah stok historis negatif saat input backdate |
+| Semua teks UI dalam Bahasa Indonesia | Pengguna target adalah petugas toko non-teknis |
+| Semua route dilindungi middleware `auth` | Hanya pengguna terautentikasi yang dapat mengakses aplikasi |
 
 ## Referensi
 
 - `FSD.md` — Functional Specification Document (single source of truth)
 - `AGENTS.md` — Panduan operasional AI agent (aturan kode, larangan keras, dan workflow git)
-
-## Catatan Push ke GitHub
-
-Karena lingkungan build tidak menyimpan kredensial GitHub, perintah `git push` perlu dijalankan secara manual dengan PAT yang memiliki scope `repo`:
-
-```bash
-git push -u origin dev
-```
 
 ## Lisensi
 
