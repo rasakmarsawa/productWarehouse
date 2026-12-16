@@ -26,6 +26,8 @@ class StockTransaction extends Model
 
     protected $casts = [
         'quantity' => 'integer',
+        'created_at' => 'datetime',
+        'transaction_date' => 'date',
     ];
 
     protected static function booted(): void
