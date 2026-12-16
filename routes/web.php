@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ItemController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\StockTransactionController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -22,6 +23,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/transactions/out', [StockTransactionController::class, 'storeOut'])->name('transactions.out.store');
     Route::get('/transactions/correction', [StockTransactionController::class, 'createCorrection'])->name('transactions.correction');
     Route::post('/transactions/correction', [StockTransactionController::class, 'storeCorrection'])->name('transactions.correction.store');
+
+    // Laporan (Fase 5)
+    Route::get('/reports/monthly', [ReportController::class, 'monthly'])->name('reports.monthly');
+    Route::get('/reports/monthly/export', [ReportController::class, 'export'])->name('reports.monthly.export');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

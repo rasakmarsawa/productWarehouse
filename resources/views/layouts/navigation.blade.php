@@ -18,6 +18,9 @@
                     <x-nav-link :href="route('items.index')" :active="request()->routeIs('items.*')">
                         {{ __('Data Barang') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('reports.monthly')" :active="request()->routeIs('reports.*')">
+                        {{ __('Rekap Bulanan') }}
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -75,6 +78,9 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('items.index')" :active="request()->routeIs('items.*')">
                 {{ __('Data Barang') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('reports.monthly')" :active="request()->routeIs('reports.*')">
+                {{ __('Rekap Bulanan') }}
             </x-responsive-nav-link>
         </div>
 
