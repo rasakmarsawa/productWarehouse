@@ -104,7 +104,8 @@
 
                 <!-- Mobile overlay -->
                 <div
-                    v-if="sidebarOpen"
+                    x-show="sidebarOpen"
+                    x-transition
                     class="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-40"
                     @click="sidebarOpen = false"
                 ></div>
