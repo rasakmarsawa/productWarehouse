@@ -19,6 +19,12 @@
             <form method="POST" action="{{ route('transactions.correction.store') }}" x-data="correctionForm()">
                 @csrf
 
+                @error('stock')
+                    <div class="mb-4 p-3 bg-red-50 border border-red-200 rounded-md">
+                        <p class="text-sm text-red-700 font-medium">{{ $message }}</p>
+                    </div>
+                @enderror
+
                 <input type="hidden" name="idempotency_key" :value="idempotencyKey">
 
                 <div class="grid grid-cols-1 gap-6 gap-x-4 sm:grid-cols-2 lg:grid-cols-3">
