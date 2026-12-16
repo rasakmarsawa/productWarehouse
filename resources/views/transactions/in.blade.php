@@ -109,20 +109,21 @@
                     {{ __('5 Transaksi Terakhir') }}
                 </h3>
             </div>
-            <div class="space-y-3" x-data="{ lastTransactions: [] }" x-init="loadLastTransactions()">
-                <template x-for="tx in lastTransactions" :key="tx.id">
+            <div class="space-y-3">
+                @forelse ($recentTransactions as $tx)
                     <div class="flex items-center gap-3 border-b border-gray-50 pb-2 last:border-0 px-4 py-2">
-                        <span class="text-xs text-gray-500 w-20" x-text="tx.date"></span>
-                        <span class="inline-flex px-2 py-0.5 text-[10px] font-semibold leading-full rounded-full"
-                              :class="tx.isIncoming ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'"
-                              x-text="tx.label"></span>
-                        <span class="text-xs text-gray-900 w-10 text-right" x-text="tx.qty"></span>
-                        <span class="text-xs text-gray-600 truncate" x-text="tx.party"></span>
+                        <span class="text-xs text-gray-500 w-20">{{ $tx->transaction_date->format('d M Y') }}</span>
+                        <span class="inline-flex px-2 py-0.5 text-[10px] font-semibold leading-full rounded-full {{ $tx->badgeColor() }}">
+                            {{ $tx->label() }}
+                        </span>
+                        <span class="text-xs text-gray-900 w-10 text-right">{{ $tx->quantity }}</span>
+                        <span class="text-xs text-gray-600 truncate">{{ $tx->party_name ?? '-' }}</span>
                     </div>
-                </template>
-                <div x-show="lastTransactions.length === 0" class="px-4 py-6 text-center text-xs text-gray-500">
-                    {{ __('Belum ada transaksi terbaru.') }}
-                </div>
+                @empty
+                    <div class="px-4 py-6 text-center text-xs text-gray-500">
+                        {{ __('Belum ada transaksi terbaru.') }}
+                    </div>
+                @endforelse
             </div>
         </div>
     </div>

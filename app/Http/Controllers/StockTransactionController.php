@@ -21,8 +21,12 @@ class StockTransactionController extends Controller
     {
         $items = Item::orderBy('code')->get();
         $preselected = request('item_id');
+        $recentTransactions = StockTransaction::with(['item', 'user'])
+            ->orderByDesc('created_at')
+            ->limit(5)
+            ->get();
 
-        return view('transactions.in', compact('items', 'preselected'));
+        return view('transactions.in', compact('items', 'preselected', 'recentTransactions'));
     }
 
     public function storeIn(StoreStockTransactionRequest $request, StockTransactionService $service)
@@ -34,8 +38,12 @@ class StockTransactionController extends Controller
     {
         $items = Item::orderBy('code')->get();
         $preselected = request('item_id');
+        $recentTransactions = StockTransaction::with(['item', 'user'])
+            ->orderByDesc('created_at')
+            ->limit(5)
+            ->get();
 
-        return view('transactions.out', compact('items', 'preselected'));
+        return view('transactions.out', compact('items', 'preselected', 'recentTransactions'));
     }
 
     public function storeOut(StoreStockTransactionRequest $request, StockTransactionService $service)
@@ -47,8 +55,12 @@ class StockTransactionController extends Controller
     {
         $items = Item::orderBy('code')->get();
         $preselected = request('item_id');
+        $recentTransactions = StockTransaction::with(['item', 'user'])
+            ->orderByDesc('created_at')
+            ->limit(5)
+            ->get();
 
-        return view('transactions.correction', compact('items', 'preselected'));
+        return view('transactions.correction', compact('items', 'preselected', 'recentTransactions'));
     }
 
     public function storeCorrection(StoreStockTransactionRequest $request, StockTransactionService $service)
