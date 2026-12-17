@@ -2,7 +2,7 @@
 
 @section('title', __('Buat Transaksi Koreksi') . ' - ' . config('app.name'))
 
-@section('content_header_title', '<h1>' . __('Buat Transaksi Koreksi') . '</h1>')
+@section('content_header_title', __('Buat Transaksi Koreksi'))
 
 @section('breadcrumb')
     <li class="breadcrumb-item"><a href="{{ route('items.index') }}">{{ __('Data Barang') }}</a></li>

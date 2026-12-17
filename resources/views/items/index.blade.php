@@ -2,7 +2,7 @@
 
 @section('title', __('Data Barang') . ' - ' . config('app.name'))
 
-@section('content_header_title', '<h1>' . __('Daftar Barang') . '</h1>')
+@section('content_header_title', __('Daftar Barang'))
 
 @section('breadcrumb')
     <li class="breadcrumb-item"><a href="#">{{ __('Home') }}</a></li>

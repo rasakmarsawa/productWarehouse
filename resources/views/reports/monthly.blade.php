@@ -2,7 +2,7 @@
 
 @section('title', __('Rekap Stok Bulanan') . ' - ' . config('app.name'))
 
-@section('content_header_title', '<h1>' . __('Rekap Stok Bulanan') . '</h1>')
+@section('content_header_title', __('Rekap Stok Bulanan'))
 
 @section('breadcrumb')
     <li class="breadcrumb-item"><a href="#">{{ __('Home') }}</a></li>

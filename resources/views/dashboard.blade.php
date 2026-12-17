@@ -2,7 +2,7 @@
 
 @section('title', __('Dashboard Operasional') . ' - ' . config('app.name'))
 
-@section('content_header_title', '<h1>' . __('Dashboard Operasional') . '</h1>')
+@section('content_header_title', __('Dashboard Operasional'))
 
 @section('breadcrumb')
     <li class="breadcrumb-item"><a href="#">{{ __('Home') }}</a></li>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-bs-theme="light">
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
@@ -159,7 +159,7 @@
             />
             <!--end::Brand Image-->
             <!--begin::Brand Text-->
-            <span class="brand-text fw-light">{{ config('app.name') }}</span>
+            <span class="brand-text fw-light text-dark">{{ config('app.name') }}</span>
             <!--end::Brand Text-->
           </a>
           <!--end::Brand Link-->
@@ -184,7 +184,7 @@
           <nav class="mt-2" aria-label="Main navigation">
             <!--begin::Sidebar Menu-->
             <ul
-              class="nav sidebar-menu flex-column"
+              class="nav sidebar-menu flex-column text-dark"
               data-lte-toggle="treeview"
               data-accordion="false"
               id="navigation"
