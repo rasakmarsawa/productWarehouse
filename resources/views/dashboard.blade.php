@@ -50,7 +50,7 @@
     <div class="row">
         <!-- Low Stock Alert Card -->
         <div class="col-lg-7">
-            <div class="card card-outline card-primary">
+            <div class="card card-outline card-primary mt-3">
                 <div class="card-header with-border">
                     <h3 class="card-title">{{ __('Peringatan Stok Minimum') }}</h3>
                 </div>
@@ -58,7 +58,7 @@
                     <div class="text-center py-3">
                         <p class="text-muted small">{{ __('Barang di mana saldo saat ini kurang dari atau sama dengan stok minimum.') }}</p>
                     </div>
-                    <table class="table table-striped table-borderless">
+                    <table class="table table-striped table-bordered">
                         <thead>
                             <tr>
                                 <th>{{ __('Kode') }}</th>
@@ -96,7 +96,7 @@
     <div class="row">
         <!-- Recent Activity Card -->
         <div class="col-lg-5">
-            <div class="card card-outline card-primary">
+            <div class="card card-outline card-primary mt-3">
                 <div class="card-header with-border">
                     <h3 class="card-title">{{ __('Aktivitas Mutasi Terbaru') }}</h3>
                 </div>
@@ -104,7 +104,7 @@
                     <div class="text-center py-3">
                         <p class="text-muted small">{{ __('10 transaksi mutasi terbaru dengan nama petugas pencatat.') }}</p>
                     </div>
-                    <table class="table table-striped table-borderless">
+                    <table class="table table-striped table-bordered">
                         <thead>
                             <tr>
                                 <th>{{ __('Waktu Input') }}</th>
