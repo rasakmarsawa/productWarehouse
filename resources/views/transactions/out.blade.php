@@ -1,112 +1,137 @@
-<x-app-layout>
-    <x-slot name="header">
-        <div class="flex justify-between items-baseline">
-            <div>
-                <a href="{{ route('items.index') }}"
-                   class="text-sm text-gray-500 hover:text-gray-900 transition-colors">{{ __('Data Barang') }}</a>
-                <svg class="w-3 h-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight mt-1">{{ __('Catat Barang Keluar') }}</h2>
-                <p class="mt-1 text-sm text-gray-500">{{ __('Transaksi tipe OUT mengurangi saldo stok barang.') }}</p>
+@extends('layouts.app')
+
+@section('content_header_title', '<h1>' . __('Catat Barang Keluar') . '</h1>')
+
+@section('breadcrumb')
+    <li class="breadcrumb-item"><a href="{{ route('items.index') }}">{{ __('Data Barang') }}</a></li>
+    <li class="breadcrumb-item active">{{ __('Catat Barang Keluar') }}</li>
+@endsection
+
+@section('content')
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card card-primary">
+                    <div class="card-header with-border">
+                        <h3 class="card-title">{{ __('Form Barang Keluar') }}</h3>
+                    </div>
+                    <div class="card-body">
+                        @if ($errors->has('stock'))
+                            <div class="alert alert-danger alert-dismissible">
+                                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                                <h4><i class="icon fa fa-ban"></i> {{ __('Gagal Mencatat Transaksi') }}</h4>
+                                {{ $errors->first('stock') }}
+                            </div>
+                        @endif
+
+                        <form method="POST" action="{{ route('transactions.out.store') }}" x-data="transactionForm()">
+                            @csrf
+
+                            <input type="hidden" name="idempotency_key" :value="idempotencyKey">
+
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="form-group">
+                                        <label>{{ __('Barang') }}</label>
+                                        <select id="item_id" name="item_id"
+                                                x-model="selectedItemId"
+                                                @change="loadItemStock"
+                                                class="form-control {{ $errors->has('item_id') ? 'is-invalid' : '' }}"
+                                                required>
+                                            <option value="">{{ __('-- Pilih Barang --') }}</option>
+                                            @foreach ($items as $item)
+                                                <option value="{{ $item->id }}" {{
+                                                    old('item_id', $preselected ?? null) == $item->id ? ' selected' : ''
+                                                }}
+                                                data-stock="{{ $item->current_stock }}"
+                                                data-unit="{{ $item->unit }}">
+                                                    {{ $item->code }} - {{ $item->name }} ({{ $item->unit }}) · Stok: {{ $item->current_stock }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        @if ($errors->has('item_id'))
+                                            <span class="invalid-feedback">{{ $errors->first('item_id') }}</span>
+                                        @endif
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>{{ __('Tanggal Transaksi') }}</label>
+                                        <input type="date" name="transaction_date"
+                                               value="{{ old('transaction_date', today()->format('Y-m-d')) }}" max="{{ today()->format('Y-m-d') }}"
+                                               class="form-control {{ $errors->has('transaction_date') ? 'is-invalid' : '' }}"
+                                               required />
+                                        @if ($errors->has('transaction_date'))
+                                            <span class="invalid-feedback">{{ $errors->first('transaction_date') }}</span>
+                                        @endif
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4" x-show="selectedItemId" x-cloak>
+                                    <div class="form-group">
+                                        <label>{{ __('Kuantitas Keluar') }}</label>
+                                        <input type="number" name="quantity" value="{{ old('quantity', 1) }}" min="1"
+                                               class="form-control {{ $errors->has('quantity') ? 'is-invalid' : '' }}"
+                                               required />
+                                        @if ($errors->has('quantity'))
+                                            <span class="invalid-feedback">{{ $errors->first('quantity') }}</span>
+                                        @endif
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>{{ __('Tujuan') }}</label>
+                                        <input type="text" name="party_name" value="{{ old('party_name') }}"
+                                               placeholder="{{ __('Contoh: CV Sinar Abadi') }}"
+                                               class="form-control {{ $errors->has('party_name') ? 'is-invalid' : '' }}"
+                                               required />
+                                        @if ($errors->has('party_name'))
+                                            <span class="invalid-feedback">{{ $errors->first('party_name') }}</span>
+                                        @endif
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>{{ __('Keterangan') }}</label>
+                                        <input type="text" name="notes" value="{{ old('notes') }}"
+                                               placeholder="{{ __('Opsional') }}"
+                                               class="form-control {{ $errors->has('notes') ? 'is-invalid' : '' }}" />
+                                        @if ($errors->has('notes'))
+                                            <span class="invalid-feedback">{{ $errors->first('notes') }}</span>
+                                        @endif
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>{{ __('Sisa Stok Saat Ini') }}</label>
+                                        <div class="mt-1">
+                                            <p class="text-lg font-medium text-gray-900" x-text="itemStockText">{{ __('Memuat...') }}</p>
+                                            <p class="text-xs text-gray-500">{{ __('Stok yang tersedia sebelum transaksi ini dicatat.') }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group mt-4">
+                                <a href="{{ route('items.index') }}" class="btn btn-default">{{ __('Kembali ke Daftar Barang') }}</a>
+                                <button type="submit"
+                                        x-text="submitText"
+                                        :disabled="isSubmitting"
+                                        class="btn btn-danger btn-flat disabled:opacity-70 disabled:cursor-not-allowed">
+                                    {{ __('Simpan Transaksi') }}
+                                </button>
+                                <p class="help-block">{{ __('Tombol akan dinonaktifkan saat menyimpan untuk mencegah input ganda.') }}</p>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- /.card-body -->
+                </div>
+                <!-- /.card -->
             </div>
-        </div>
-    </x-slot>
-
-    <div class="space-y-6">
-        <!-- Form -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 max-w-2xl">
-            <h3 class="text-lg font-semibold text-gray-900 mb-6">{{ __('Form Barang Keluar') }}</h3>
-
-            <form method="POST" action="{{ route('transactions.out.store') }}" x-data="transactionForm()">
-                @csrf
-
-                @error('stock')
-                    <div class="mb-4 p-3 bg-red-50 border border-red-200 rounded-md">
-                        <p class="text-sm text-red-700 font-medium">{{ $message }}</p>
-                    </div>
-                @enderror
-
-                <input type="hidden" name="idempotency_key" :value="idempotencyKey">
-
-                <div class="grid grid-cols-1 gap-6 gap-x-4 sm:grid-cols-2 lg:grid-cols-3">
-
-                    <div class="sm:col-span-2 lg:col-span-2">
-                        <label class="block text-sm font-medium text-gray-700 mb-1">{{ __('Barang') }}</label>
-                        <select id="item_id" name="item_id"
-                                x-model="selectedItemId"
-                                @change="loadItemStock"
-                                class="w-full pl-3 pr-10 py-2 border border-gray-300 rounded-md leading-5 bg-white transition-colors duration-200 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                                required>
-                            <option value="">{{ __('-- Pilih Barang --') }}</option>
-                            @foreach ($items as $item)
-                                <option value="{{ $item->id }}"{{
-                                    old('item_id', $preselected ?? null) == $item->id ? ' selected' : ''
-                                }}
-                                data-stock="{{ $item->current_stock }}"
-                                data-unit="{{ $item->unit }}">
-                                    {{ $item->code }} - {{ $item->name }} ({{ $item->unit }}) · Stok: {{ $item->current_stock }}
-                                </option>
-                            @endforeach
-                        </select>
-                        @error('item_id') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">{{ __('Tanggal Transaksi') }}</label>
-                        <input type="date" name="transaction_date"
-                               value="{{ old('transaction_date', today()->format('Y-m-d')) }}" max="{{ today()->format('Y-m-d') }}"
-                               class="w-full pl-3 py-2 border border-gray-300 rounded-md leading-5 bg-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                               required />
-                        @error('transaction_date') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
-                    </div>
-
-                    <div x-show="selectedItemId" x-cloak>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">{{ __('Kuantitas Keluar') }}</label>
-                        <input type="number" name="quantity" value="{{ old('quantity', 1) }}" min="1"
-                               class="w-full pl-3 py-2 border border-gray-300 rounded-md leading-5 bg-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                               required />
-                        @error('quantity') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
-                    </div>
-
-                    <div class="sm:col-span-2 lg:col-span-2">
-                        <label class="block text-sm font-medium text-gray-700 mb-1">{{ __('Tujuan') }}</label>
-                        <input type="text" name="party_name" value="{{ old('party_name') }}"
-                               placeholder="{{ __('Contoh: CV Sinar Abadi') }}"
-                               class="w-full pl-3 py-2 border border-gray-300 rounded-md leading-5 bg-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                               required />
-                        @error('party_name') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
-                    </div>
-
-                    <div class="sm:col-span-2 lg:col-span-2">
-                        <label class="block text-sm font-medium text-gray-700 mb-1">{{ __('Keterangan') }}</label>
-                        <input type="text" name="notes" value="{{ old('notes') }}"
-                               placeholder="{{ __('Opsional') }}"
-                               class="w-full pl-3 py-2 border border-gray-300 rounded-md leading-5 bg-white focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" />
-                        @error('notes') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
-                    </div>
-
-                    <div class="sm:col-span-2 lg:col-span-2">
-                        <label class="block text-sm font-medium text-gray-700 mb-1">{{ __('Sisa Stok Saat Ini') }}</label>
-                        <div class="mt-1">
-                            <p class="text-lg font-medium text-gray-900" x-text="itemStockText">{{ __('Memuat...') }}</p>
-                            <p class="text-xs text-gray-500">{{ __('Stok yang tersedia sebelum transaksi ini dicatat.') }}</p>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="mt-8 flex justify-end">
-                    <a href="{{ route('items.index') }}"
-                       class="mr-3 text-sm text-gray-600 hover:text-gray-900 transition-colors">{{ __('Kembali ke Daftar Barang') }}</a>
-                    <button type="submit"
-                            x-text="submitText"
-                            :disabled="isSubmitting"
-                            class="inline-flex items-center gap-2 px-6 py-2.5 text-base font-medium text-white bg-red-600 border border-transparent rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-600 transition-colors disabled:opacity-70 disabled:cursor-not-allowed">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                        {{ __('Simpan Transaksi') }}
-                    </button>
-                    <p class="ml-4 text-xs text-gray-500 mt-1 hidden sm:block">{{ __('Tombol akan dinonaktifkan saat menyimpan untuk mencegah input ganda.') }}</p>
-                </div>
-            </form>
         </div>
     </div>
 
@@ -139,4 +164,4 @@
             };
         }
     </script>
-</x-app-layout>
+@endsection
