@@ -1,136 +1,134 @@
 @extends('layouts.app')
 
+@section('title', __('Catat Barang Keluar') . ' - ' . config('app.name'))
+
 @section('content_header_title', '<h1>' . __('Catat Barang Keluar') . '</h1>')
 
 @section('breadcrumb')
     <li class="breadcrumb-item"><a href="{{ route('items.index') }}">{{ __('Data Barang') }}</a></li>
-    <li class="breadcrumb-item active">{{ __('Catat Barang Keluar') }}</li>
+    <li class="breadcrumb-item active" aria-current="page">{{ __('Catat Barang Keluar') }}</li>
 @endsection
 
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-8">
-                <div class="card card-primary">
-                    <div class="card-header with-border">
-                        <h3 class="card-title">{{ __('Form Barang Keluar') }}</h3>
-                    </div>
-                    <div class="card-body">
-                        @if ($errors->has('stock'))
-                            <div class="alert alert-danger alert-dismissible">
-                                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="icon fa fa-ban"></i> {{ __('Gagal Mencatat Transaksi') }}</h4>
-                                {{ $errors->first('stock') }}
-                            </div>
-                        @endif
-
-                        <form method="POST" action="{{ route('transactions.out.store') }}" x-data="transactionForm()">
-                            @csrf
-
-                            <input type="hidden" name="idempotency_key" :value="idempotencyKey">
-
-                            <div class="row">
-                                <div class="col-md-8">
-                                    <div class="form-group">
-                                        <label>{{ __('Barang') }}</label>
-                                        <select id="item_id" name="item_id"
-                                                x-model="selectedItemId"
-                                                @change="loadItemStock"
-                                                class="form-control {{ $errors->has('item_id') ? 'is-invalid' : '' }}"
-                                                required>
-                                            <option value="">{{ __('-- Pilih Barang --') }}</option>
-                                            @foreach ($items as $item)
-                                                <option value="{{ $item->id }}" {{
-                                                    old('item_id', $preselected ?? null) == $item->id ? ' selected' : ''
-                                                }}
-                                                data-stock="{{ $item->current_stock }}"
-                                                data-unit="{{ $item->unit }}">
-                                                    {{ $item->code }} - {{ $item->name }} ({{ $item->unit }}) · Stok: {{ $item->current_stock }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                        @if ($errors->has('item_id'))
-                                            <span class="invalid-feedback">{{ $errors->first('item_id') }}</span>
-                                        @endif
-                                    </div>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label>{{ __('Tanggal Transaksi') }}</label>
-                                        <input type="date" name="transaction_date"
-                                               value="{{ old('transaction_date', today()->format('Y-m-d')) }}" max="{{ today()->format('Y-m-d') }}"
-                                               class="form-control {{ $errors->has('transaction_date') ? 'is-invalid' : '' }}"
-                                               required />
-                                        @if ($errors->has('transaction_date'))
-                                            <span class="invalid-feedback">{{ $errors->first('transaction_date') }}</span>
-                                        @endif
-                                    </div>
-                                </div>
-
-                                <div class="col-md-4" x-show="selectedItemId" x-cloak>
-                                    <div class="form-group">
-                                        <label>{{ __('Kuantitas Keluar') }}</label>
-                                        <input type="number" name="quantity" value="{{ old('quantity', 1) }}" min="1"
-                                               class="form-control {{ $errors->has('quantity') ? 'is-invalid' : '' }}"
-                                               required />
-                                        @if ($errors->has('quantity'))
-                                            <span class="invalid-feedback">{{ $errors->first('quantity') }}</span>
-                                        @endif
-                                    </div>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label>{{ __('Tujuan') }}</label>
-                                        <input type="text" name="party_name" value="{{ old('party_name') }}"
-                                               placeholder="{{ __('Contoh: CV Sinar Abadi') }}"
-                                               class="form-control {{ $errors->has('party_name') ? 'is-invalid' : '' }}"
-                                               required />
-                                        @if ($errors->has('party_name'))
-                                            <span class="invalid-feedback">{{ $errors->first('party_name') }}</span>
-                                        @endif
-                                    </div>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label>{{ __('Keterangan') }}</label>
-                                        <input type="text" name="notes" value="{{ old('notes') }}"
-                                               placeholder="{{ __('Opsional') }}"
-                                               class="form-control {{ $errors->has('notes') ? 'is-invalid' : '' }}" />
-                                        @if ($errors->has('notes'))
-                                            <span class="invalid-feedback">{{ $errors->first('notes') }}</span>
-                                        @endif
-                                    </div>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label>{{ __('Sisa Stok Saat Ini') }}</label>
-                                        <div class="mt-1">
-                                            <p class="text-lg font-medium text-gray-900" x-text="itemStockText">{{ __('Memuat...') }}</p>
-                                            <p class="text-xs text-gray-500">{{ __('Stok yang tersedia sebelum transaksi ini dicatat.') }}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="form-group mt-4">
-                                <a href="{{ route('items.index') }}" class="btn btn-default">{{ __('Kembali ke Daftar Barang') }}</a>
-                                <button type="submit"
-                                        x-text="submitText"
-                                        :disabled="isSubmitting"
-                                        class="btn btn-danger btn-flat disabled:opacity-70 disabled:cursor-not-allowed">
-                                    {{ __('Simpan Transaksi') }}
-                                </button>
-                                <p class="help-block">{{ __('Tombol akan dinonaktifkan saat menyimpan untuk mencegah input ganda.') }}</p>
-                            </div>
-                        </form>
-                    </div>
-                    <!-- /.card-body -->
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card card-outline card-primary">
+                <div class="card-header with-border">
+                    <h3 class="card-title">{{ __('Form Barang Keluar') }}</h3>
                 </div>
-                <!-- /.card -->
+                <div class="card-body">
+                    @if ($errors->has('stock'))
+                        <div class="alert alert-danger alert-dismissible">
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="icon fa fa-ban"></i> {{ __('Gagal Mencatat Transaksi') }}</h4>
+                            {{ $errors->first('stock') }}
+                        </div>
+                    @endif
+
+                    <form method="POST" action="{{ route('transactions.out.store') }}" x-data="transactionForm()">
+                        @csrf
+
+                        <input type="hidden" name="idempotency_key" :value="idempotencyKey">
+
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label>{{ __('Barang') }}</label>
+                                    <select id="item_id" name="item_id"
+                                            x-model="selectedItemId"
+                                            @change="loadItemStock"
+                                            class="form-control {{ $errors->has('item_id') ? 'is-invalid' : '' }}"
+                                            required>
+                                        <option value="">{{ __('-- Pilih Barang --') }}</option>
+                                        @foreach ($items as $item)
+                                            <option value="{{ $item->id }}" {{
+                                                old('item_id', $preselected ?? null) == $item->id ? ' selected' : ''
+                                            }}
+                                            data-stock="{{ $item->current_stock }}"
+                                            data-unit="{{ $item->unit }}">
+                                                {{ $item->code }} - {{ $item->name }} ({{ $item->unit }}) · Stok: {{ $item->current_stock }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    @if ($errors->has('item_id'))
+                                        <span class="invalid-feedback">{{ $errors->first('item_id') }}</span>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>{{ __('Tanggal Transaksi') }}</label>
+                                    <input type="date" name="transaction_date"
+                                           value="{{ old('transaction_date', today()->format('Y-m-d')) }}" max="{{ today()->format('Y-m-d') }}"
+                                           class="form-control {{ $errors->has('transaction_date') ? 'is-invalid' : '' }}"
+                                           required />
+                                    @if ($errors->has('transaction_date'))
+                                        <span class="invalid-feedback">{{ $errors->first('transaction_date') }}</span>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <div class="col-md-4" x-show="selectedItemId" x-cloak>
+                                <div class="form-group">
+                                    <label>{{ __('Kuantitas Keluar') }}</label>
+                                    <input type="number" name="quantity" value="{{ old('quantity', 1) }}" min="1"
+                                           class="form-control {{ $errors->has('quantity') ? 'is-invalid' : '' }}"
+                                           required />
+                                    @if ($errors->has('quantity'))
+                                        <span class="invalid-feedback">{{ $errors->first('quantity') }}</span>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>{{ __('Tujuan') }}</label>
+                                    <input type="text" name="party_name" value="{{ old('party_name') }}"
+                                           placeholder="{{ __('Contoh: CV Sinar Abadi') }}"
+                                           class="form-control {{ $errors->has('party_name') ? 'is-invalid' : '' }}"
+                                           required />
+                                    @if ($errors->has('party_name'))
+                                        <span class="invalid-feedback">{{ $errors->first('party_name') }}</span>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>{{ __('Keterangan') }}</label>
+                                    <input type="text" name="notes" value="{{ old('notes') }}"
+                                           placeholder="{{ __('Opsional') }}"
+                                           class="form-control {{ $errors->has('notes') ? 'is-invalid' : '' }}" />
+                                    @if ($errors->has('notes'))
+                                        <span class="invalid-feedback">{{ $errors->first('notes') }}</span>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label>{{ __('Sisa Stok Saat Ini') }}</label>
+                                    <div class="mt-1">
+                                        <p class="text-lg font-medium text-gray-900" x-text="itemStockText">{{ __('Memuat...') }}</p>
+                                        <p class="text-xs text-gray-500">{{ __('Stok yang tersedia sebelum transaksi ini dicatat.') }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-4">
+                            <a href="{{ route('items.index') }}" class="btn btn-default">{{ __('Kembali ke Daftar Barang') }}</a>
+                            <button type="submit"
+                                    x-text="submitText"
+                                    :disabled="isSubmitting"
+                                    class="btn btn-danger btn-flat disabled:opacity-70 disabled:cursor-not-allowed">
+                                {{ __('Simpan Transaksi') }}
+                            </button>
+                            <p class="help-block">{{ __('Tombol akan dinonaktifkan saat menyimpan untuk mencegah input ganda.') }}</p>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
