@@ -47,12 +47,9 @@
         </div>
     </div>
 
-    <div class="row">
-        <!-- Low Stock Alert Card -->
-        <div class="col-lg-7">
-            <div class="card card-outline card-primary mt-3">
-                <div class="card-header with-border">
-                    <h3 class="card-title">{{ __('Peringatan Stok Minimum') }}</h3>
+    <div class="card card-outline card-primary mt-3">
+        <div class="card-header with-border">
+            <h3 class="card-title">{{ __('Peringatan Stok Minimum') }}</h3>
                 </div>
                 <div class="card-body p-0">
                     <div class="text-center py-3">
@@ -90,15 +87,10 @@
                     </table>
                 </div>
             </div>
-        </div>
-    </div>
 
-    <div class="row">
-        <!-- Recent Activity Card -->
-        <div class="col-lg-5">
-            <div class="card card-outline card-primary mt-3">
-                <div class="card-header with-border">
-                    <h3 class="card-title">{{ __('Aktivitas Mutasi Terbaru') }}</h3>
+    <div class="card card-outline card-primary mt-3">
+        <div class="card-header with-border">
+            <h3 class="card-title">{{ __('Aktivitas Mutasi Terbaru') }}</h3>
                 </div>
                 <div class="card-body p-0">
                     <div class="text-center py-3">
@@ -136,6 +128,4 @@
                     </table>
                 </div>
             </div>
-        </div>
-    </div>
 @endsection

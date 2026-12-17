@@ -10,9 +10,7 @@
 @endsection
 
 @section('content')
-    <div class="row">
-        <div class="col-md-8">
-            <div class="card card-outline card-primary">
+    <div class="card card-outline card-primary mt-3">
                 <div class="card-header with-border">
                     <h3 class="card-title">{{ __('Form Barang Masuk') }}</h3>
                 </div>
@@ -128,8 +126,6 @@
                     </form>
                 </div>
             </div>
-        </div>
-    </div>
 
     <script>
         function transactionForm() {

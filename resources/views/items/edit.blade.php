@@ -11,9 +11,7 @@
 @endsection
 
 @section('content')
-    <div class="row">
-        <div class="col-md-8">
-            <div class="card card-outline card-primary">
+    <div class="card card-outline card-primary mt-3">
                 <div class="card-header with-border">
                     <h3 class="card-title">{{ __('Edit Data Barang') }}</h3>
                 </div>
@@ -75,6 +73,4 @@
                     </form>
                 </div>
             </div>
-        </div>
-    </div>
 @endsection
