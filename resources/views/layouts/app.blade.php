@@ -152,14 +152,20 @@
           <!--begin::Brand Link-->
           <a href="{{ route('dashboard') }}" class="brand-link">
             <!--begin::Brand Image-->
-            <img
-              src="{{ asset('vendor/adminlte/dist/img/AdminLTELogo.png') }}"
-              alt="AdminLTE Logo"
-              class="brand-image opacity-75 shadow"
-            />
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="brand-image opacity-100 shadow-sm"
+            >
+              <rect width="18" height="18" x="3" y="3" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M3 3 L12 12 L21 3 M21 21 L12 12 L3 21 M3 21 L12 12 L21 3 M12 12 L12 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
             <!--end::Brand Image-->
             <!--begin::Brand Text-->
-            <span class="brand-text fw-light text-dark">{{ config('app.name') }}</span>
+            <span class="brand-text fw-light text-dark">Product Warehouse</span>
             <!--end::Brand Text-->
           </a>
           <!--end::Brand Link-->
