@@ -67,7 +67,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-4" x-show="selectedItemId" x-cloak>
+                            <div class="col-md-4">
                                 <div class="form-group">
                                     <label>{{ __('Kuantitas Keluar') }}</label>
                                     <input type="number" name="quantity" value="{{ old('quantity', 1) }}" min="1"
@@ -116,14 +116,13 @@
                         </div>
 
                         <div class="form-group mt-4">
-                            <a href="{{ route('items.index') }}" class="btn btn-default">{{ __('Kembali ke Daftar Barang') }}</a>
                             <button type="submit"
                                     x-text="submitText"
                                     :disabled="isSubmitting"
                                     class="btn btn-danger btn-flat disabled:opacity-70 disabled:cursor-not-allowed">
                                 {{ __('Simpan Transaksi') }}
                             </button>
-                            <p class="help-block">{{ __('Tombol akan dinonaktifkan saat menyimpan untuk mencegah input ganda.') }}</p>
+                            <a href="{{ route('items.index') }}" class="btn btn-default">{{ __('Kembali ke Daftar Barang') }}</a>                            
                         </div>
                     </form>
                 </div>

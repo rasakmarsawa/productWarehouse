@@ -64,8 +64,8 @@
                         </div>
 
                         <div class="form-group mt-4">
-                            <a href="{{ route('items.index') }}" class="btn btn-default">{{ __('Kembali ke Daftar Barang') }}</a>
                             <button type="submit" class="btn btn-primary float-right">{{ __('Simpan Barang') }}</button>
+                            <a href="{{ route('items.index') }}" class="btn btn-default">{{ __('Kembali ke Daftar Barang') }}</a>                            
                         </div>
                     </form>
                 </div>

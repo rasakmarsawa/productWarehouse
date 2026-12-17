@@ -55,7 +55,7 @@
                     <div class="text-center py-3">
                         <p class="text-muted small">{{ __('Barang di mana saldo saat ini kurang dari atau sama dengan stok minimum.') }}</p>
                     </div>
-                    <table class="table table-striped table-bordered">
+                    <table class="table table-striped table-bordered" id="lowStockTable">
                         <thead>
                             <tr>
                                 <th>{{ __('Kode') }}</th>
@@ -96,7 +96,7 @@
                     <div class="text-center py-3">
                         <p class="text-muted small">{{ __('10 transaksi mutasi terbaru dengan nama petugas pencatat.') }}</p>
                     </div>
-                    <table class="table table-striped table-bordered">
+                    <table class="table table-striped table-bordered" id="recentActivityTable">
                         <thead>
                             <tr>
                                 <th>{{ __('Waktu Input') }}</th>
@@ -128,4 +128,35 @@
                     </table>
                 </div>
             </div>
+
+    @push('scripts')
+    <script>
+        $(function () {
+            $('#lowStockTable').DataTable({
+                "paging": false,
+                "lengthChange": false,
+                "searching": false,
+                "ordering": true,
+                "info": false,
+                "autoWidth": false,
+                "responsive": true,
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.13.8/i18n/Indonesian.json"
+                }
+            });
+            $('#recentActivityTable').DataTable({
+                "paging": false,
+                "lengthChange": false,
+                "searching": false,
+                "ordering": true,
+                "info": false,
+                "autoWidth": false,
+                "responsive": true,
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.13.8/i18n/Indonesian.json"
+                }
+            });
+        });
+    </script>
+    @endpush
 @endsection

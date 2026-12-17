@@ -65,7 +65,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-4" x-show="selectedItemId" x-cloak>
+                            <div class="col-md-4">
                                 <div class="form-group">
                                     <label>{{ __('Kuantitas Masuk') }}</label>
                                     <input type="number" name="quantity" value="{{ old('quantity', 1) }}" min="1"
@@ -102,7 +102,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-4">
+                            {{-- <div class="col-md-4">
                                 <div class="form-group">
                                     <label>{{ __('Sisa Stok Saat Ini') }}</label>
                                     <div class="mt-1">
@@ -110,18 +110,17 @@
                                         <p class="text-xs text-gray-500">{{ __('Stok yang tersedia sebelum transaksi ini dicatat.') }}</p>
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
                         </div>
 
                         <div class="form-group mt-4">
-                            <a href="{{ route('items.index') }}" class="btn btn-default">{{ __('Kembali ke Daftar Barang') }}</a>
                             <button type="submit"
                                     x-text="submitText"
                                     :disabled="isSubmitting"
                                     class="btn btn-primary btn-flat disabled:opacity-70 disabled:cursor-not-allowed">
                                 {{ __('Simpan Transaksi') }}
-                            </button>
-                            <p class="help-block">{{ __('Tombol akan dinonaktifkan saat menyimpan untuk mencegah input ganda.') }}</p>
+                            </button>                            
+                            <a href="{{ route('items.index') }}" class="btn btn-default">{{ __('Kembali ke Daftar Barang') }}</a>
                         </div>
                     </form>
                 </div>
