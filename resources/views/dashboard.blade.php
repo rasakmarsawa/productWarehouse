@@ -133,11 +133,12 @@
     <script>
         $(function () {
             $('#lowStockTable').DataTable({
-                "paging": false,
+                "paging": true,
+                "pageLength": 25,
                 "lengthChange": false,
-                "searching": false,
+                "searching": true,
                 "ordering": true,
-                "info": false,
+                "info": true,
                 "autoWidth": false,
                 "responsive": true,
                 "language": {
@@ -145,11 +146,12 @@
                 }
             });
             $('#recentActivityTable').DataTable({
-                "paging": false,
+                "paging": true,
+                "pageLength": 25,
                 "lengthChange": false,
-                "searching": false,
+                "searching": true,
                 "ordering": true,
-                "info": false,
+                "info": true,
                 "autoWidth": false,
                 "responsive": true,
                 "language": {

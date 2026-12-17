@@ -93,19 +93,20 @@
 @push('scripts')
 <script>
     $(function () {
-        $('#stockCardTable').DataTable({
-            "paging": true,
-            "lengthChange": false,
-            "searching": true,
-            "ordering": true,
-            "info": true,
-            "autoWidth": false,
-            "responsive": true,
-            "order": [[0, 'desc']],
-            "language": {
-                "url": "//cdn.datatables.net/plug-ins/1.13.8/i18n/Indonesian.json"
-            }
-        });
+            $('#stockCardTable').DataTable({
+                "paging": true,
+                "pageLength": 25,
+                "lengthChange": false,
+                "searching": true,
+                "ordering": true,
+                "info": true,
+                "autoWidth": false,
+                "responsive": true,
+                "order": [[0, 'desc']],
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.13.8/i18n/Indonesian.json"
+                }
+            });
     });
 </script>
 @endpush

@@ -107,18 +107,19 @@
 @push('scripts')
 <script>
     $(function () {
-        $('#recapTable').DataTable({
-            "paging": false,
-            "lengthChange": false,
-            "searching": false,
-            "ordering": true,
-            "info": false,
-            "autoWidth": false,
-            "responsive": true,
-            "language": {
-                "url": "//cdn.datatables.net/plug-ins/1.13.8/i18n/Indonesian.json"
-            }
-        });
+            $('#recapTable').DataTable({
+                "paging": true,
+                "pageLength": 25,
+                "lengthChange": false,
+                "searching": true,
+                "ordering": true,
+                "info": true,
+                "autoWidth": false,
+                "responsive": true,
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.13.8/i18n/Indonesian.json"
+                }
+            });
         $('.select2').select2({
             theme: 'bootstrap5',
             language: {
