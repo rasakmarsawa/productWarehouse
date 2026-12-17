@@ -91,7 +91,9 @@
                 </div>
             </div>
         </div>
+    </div>
 
+    <div class="row">
         <!-- Recent Activity Card -->
         <div class="col-lg-5">
             <div class="card card-outline card-primary">
