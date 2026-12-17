@@ -88,15 +88,10 @@
                             </td>
                         </tr>
                     @empty
-                        <tr>
-                            <td colspan="7" class="text-center">{{ __('Belum ada data barang.') }}</td>
-                        </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
-        <div class="card-footer clearfix">
-            {{ $items->links() }}
         </div>
     </div>
 @endsection

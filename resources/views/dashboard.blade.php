@@ -79,9 +79,6 @@
                                     </td>
                                 </tr>
                             @empty
-                                <tr>
-                                    <td colspan="6" class="text-center py-4">{{ __('Tidak ada barang dengan stok menipis.') }}</td>
-                                </tr>
                             @endforelse
                         </tbody>
                     </table>
@@ -120,9 +117,6 @@
                                     <td>{{ optional($tx->user)->name }}</td>
                                 </tr>
                             @empty
-                                <tr>
-                                    <td colspan="5" class="text-center py-4">{{ __('Belum ada aktivitas mutasi.') }}</td>
-                                </tr>
                             @endforelse
                         </tbody>
                     </table>

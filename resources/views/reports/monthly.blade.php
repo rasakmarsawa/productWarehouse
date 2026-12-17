@@ -94,9 +94,6 @@
                             <td class="text-end"><strong>{{ $row->closing_balance }}</strong></td>
                         </tr>
                     @empty
-                        <tr>
-                            <td colspan="7" class="text-center">{{ __('Tidak ada data barang untuk periode ini.') }}</td>
-                        </tr>
                     @endforelse
                 </tbody>
             </table>

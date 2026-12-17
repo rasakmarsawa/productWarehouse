@@ -80,9 +80,6 @@
                             <td>{{ optional($tx->user)->name }}</td>
                         </tr>
                     @empty
-                        <tr>
-                            <td colspan="9" class="text-center">{{ __('Belum ada riwayat mutasi stok.') }}</td>
-                        </tr>
                     @endforelse
                 </tbody>
             </table>
