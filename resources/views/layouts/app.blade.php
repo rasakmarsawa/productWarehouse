@@ -1,185 +1,336 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<!doctype html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-bs-theme="light">
+  <!--begin::Head-->
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>@yield('title', config('app.name'))</title>
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+    <!--begin::Theme Init-->
+    <script>
+      (() => {
+        'use strict';
+        const root = document.documentElement;
+        if (root.getAttribute('data-lte-color-mode') === 'off') {
+          return;
+        }
+        const STORAGE_KEY = 'lte-theme';
+        let stored = null;
+        try { stored = localStorage.getItem(STORAGE_KEY); } catch {}
+        const authored = root.getAttribute('data-bs-theme');
+        let resolved = 'light';
+        if (stored === 'dark' || stored === 'light') { resolved = stored; }
+        else if (authored === 'dark' || authored === 'light') { resolved = authored; }
+        else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) { resolved = 'dark'; }
+        root.setAttribute('data-bs-theme', resolved);
+        root.style.colorScheme = resolved;
+        if (resolved !== authored) { root.setAttribute('data-lte-theme-resolved', ''); }
+      })();
+    </script>
+    <!--end::Theme Init-->
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
+    <!--begin::Accessibility Meta Tags-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#007bff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
+    <meta name="supported-color-schemes" content="light dark" />
+    <!--end::Accessibility Meta Tags-->
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased bg-gray-50 text-gray-900">
-        <div class="flex h-screen overflow-hidden">
+    <!--begin::Primary Meta Tags-->
+    <meta name="title" content="@yield('title', config('app.name'))" />
+    <meta name="author" content="Toko ATK Pak Hendra" />
+    <!--end::Primary Meta Tags-->
 
-            <!-- Sidebar (AdminLTE style) -->
-            <aside
-                class="fixed left-0 top-0 h-full w-64 bg-slate-900 text-white transform transition-transform duration-300 z-50 lg:relative lg:translate-x-0"
-                x-data="{ sidebarOpen: false }"
-                @click.away="sidebarOpen = false"
-            >
-                <div class="flex items-center justify-between h-16 px-4 bg-slate-900 border-b border-slate-800 shrink-0">
-                    <a href="{{ route('dashboard') }}" class="flex items-center gap-2 font-bold text-xl text-white tracking-tight">
-                        <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-                        </svg>
-                        <span class="hidden sm:inline">{{ config('app.name') }}</span>
-                    </a>
-                    <button @click="sidebarOpen = ! sidebarOpen" class="lg:hidden p-1 text-slate-400 hover:text-white">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                        </svg>
-                    </button>
-                </div>
+    <!--begin::Fonts-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css"
+      integrity="sha256-xFoR/UzWc6ck+vYpOq9FttDuD1GEBjJhDK+PoqvBAlk="
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <!--end::Fonts-->
 
-                <div class="mt-6 px-3 space-y-1">
-                    <x-responsive-nav-link
-                        :href="route('dashboard')"
-                        :active="request()->routeIs('dashboard')"
-                        class="text-sm"
-                    >
-                        {{ __('Dashboard') }}
-                    </x-responsive-nav-link>
-                    <x-responsive-nav-link
-                        :href="route('items.index')"
-                        :active="request()->routeIs('items.*')"
-                        class="text-sm"
-                    >
-                        {{ __('Data Barang') }}
-                    </x-responsive-nav-link>
-                    <x-responsive-nav-link
-                        :href="route('transactions.in')"
-                        :active="request()->routeIs('transactions.in*')"
-                        class="text-sm"
-                    >
-                        {{ __('Barang Masuk') }}
-                    </x-responsive-nav-link>
-                    <x-responsive-nav-link
-                        :href="route('transactions.out')"
-                        :active="request()->routeIs('transactions.out*')"
-                        class="text-sm"
-                    >
-                        {{ __('Barang Keluar') }}
-                    </x-responsive-nav-link>
-                    <x-responsive-nav-link
-                        :href="route('transactions.correction')"
-                        :active="request()->routeIs('transactions.correction*')"
-                        class="text-sm"
-                    >
-                        {{ __('Transaksi Koreksi') }}
-                    </x-responsive-nav-link>
-                    <x-responsive-nav-link
-                        :href="route('reports.monthly')"
-                        :active="request()->routeIs('reports.*')"
-                        class="text-sm"
-                    >
-                        {{ __('Rekap Bulanan') }}
-                    </x-responsive-nav-link>
+    <!--begin::Third Party Plugin(OverlayScrollbars)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(OverlayScrollbars)-->
 
-                    <div class="mt-8 border-t border-slate-800 pt-4">
-                        <x-responsive-nav-link :href="route('profile.edit')" class="text-sm">
-                            {{ __('Profile') }}
-                        </x-responsive-nav-link>
+    <!--begin::Third Party Plugin(Bootstrap Icons)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(Bootstrap Icons)-->
 
-                        <form method="POST" action="{{ route('logout') }}" class="mt-2">
-                            @csrf
-                            <button
-                                type="submit"
-                                class="flex w-full items-center gap-2 px-3 py-2 text-sm text-slate-300 hover:bg-slate-800 hover:text-white rounded-lg transition-colors"
-                                onclick="event.preventDefault(); this.closest('form').submit();"
-                            >
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
-                                </svg>
-                                {{ __('Keluar') }}
-                            </button>
-                        </form>
-                    </div>
-                </div>
+    <!--begin::Required Plugin(AdminLTE)-->
+    <link rel="stylesheet" href="{{ asset('vendor/adminlte/dist/css/adminlte.min.css') }}" />
+    <!--end::Required Plugin(AdminLTE)-->
 
-                <!-- Mobile overlay -->
-                <div
-                    x-show="sidebarOpen"
-                    x-transition
-                    class="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-40"
-                    @click="sidebarOpen = false"
-                ></div>
-            </aside>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('styles')
 
-            <div class="flex-1 flex flex-col min-w-0">
-                <!-- Topbar -->
-                <header class="flex-shrink-0 bg-white border-b border-gray-200">
-                <div class="flex items-center justify-between h-16 px-4">
-                    <div class="hidden lg:flex items-center gap-4 text-sm font-medium text-gray-600">
-                        <span>{{ Auth::user()->name }}</span>
-                        <span class="px-2 py-0.5 rounded text-xs bg-green-100 text-green-700 border border-green-200">{{ ucfirst(Auth::user()->role) }}</span>
-                    </div>
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
+  </head>
+  <!--end::Head-->
 
-                    <div class="flex items-center gap-4">
-                        <button @click="sidebarOpen = ! sidebarOpen" class="lg:hidden p-2 text-gray-400 hover:text-gray-600">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                            </svg>
-                        </button>
+  <!--begin::Body-->
+  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <div class="app-wrapper">
+      <!--begin::Header-->
+      <nav class="app-header navbar navbar-expand bg-body">
+        <!--begin::Container-->
+        <div class="container-fluid">
+          <!--begin::Start Navbar Links-->
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                data-lte-toggle="sidebar"
+                href="#"
+                role="button"
+                aria-label="Toggle sidebar"
+              >
+                <i class="bi bi-list"></i>
+              </a>
+            </li>
+          </ul>
+          <!--end::Start Navbar Links-->
 
-                        <div class="relative">
-                            <button class="flex items-center gap-2 px-3 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors">
-                                <img
-                                    src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=random"
-                                    alt="Profile"
-                                    class="w-8 h-8 rounded-full"
-                                >
-                                <span class="hidden sm:inline text-sm font-medium">{{ Auth::user()->name }}</span>
-                                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                </svg>
-                            </button>
-
-                            <div x-data="{ open: false }" x-show="open" x-transition class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-100 py-1 z-50">
-                                <div class="px-4 py-2 border-b border-gray-100">
-                                    <p class="text-xs font-semibold text-gray-400 uppercase">{{ Auth::user()->name }}</p>
-                                    <p class="text-xs text-gray-600">{{ Auth::user()->email }}</p>
-                                </div>
-                                <a href="{{ route('profile.edit') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors">{{ __('Profile') }}</a>
-                                <form method="POST" action="{{ route('logout') }}" class="mt-1">
-                                    @csrf
-                                    <button
-                                        type="submit"
-                                        class="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors"
-                                        onclick="event.preventDefault(); this.closest('form').submit();"
-                                    >
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
-                                        </svg>
-                                        {{ __('Keluar') }}
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </header>
-
-                <!-- Main Content -->
-                <main class="flex-1 overflow-y-auto p-6 lg:p-8">
-                <!-- Page Header -->
-                @isset($header)
-                    <div class="mb-6">
-                        {{ $header }}
-                    </div>
-                @endisset
-
-                <!-- Content Slot -->
-                <div class="space-y-6">
-                    {{ $slot }}
-                </div>
-            </main>
-            </div>
+          <!--begin::End Navbar Links-->
+          <ul class="navbar-nav ms-auto">
+            <!--begin::User Menu Dropdown-->
+            <li class="nav-item dropdown user-menu">
+              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                <img
+                  src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=random"
+                  class="user-image rounded-circle shadow"
+                  alt="{{ Auth::user()->name }}"
+                />
+                <span class="d-none d-xl-inline">{{ Auth::user()->name }}</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+                <!--begin::User Image-->
+                <li class="user-header text-bg-primary">
+                  <img
+                    src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=random"
+                    class="rounded-circle shadow"
+                    alt="{{ Auth::user()->name }}"
+                  />
+                  <p>
+                    {{ Auth::user()->name }}
+                    <small>{{ ucfirst(Auth::user()->role) }}</small>
+                  </p>
+                </li>
+                <!--end::User Image-->
+                <!--begin::Menu Footer-->
+                <li class="user-footer">
+                  <a href="{{ route('profile.edit') }}" class="btn btn-outline-secondary">{{ __('Profile') }}</a>
+                  <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-danger float-end" onclick="event.preventDefault(); this.closest('form').submit();">{{ __('Keluar') }}</button>
+                  </form>
+                </li>
+                <!--end::Menu Footer-->
+              </ul>
+            </li>
+            <!--end::User Menu Dropdown-->
+          </ul>
+          <!--end::End Navbar Links-->
         </div>
-    </body>
+        <!--end::Container-->
+      </nav>
+      <!--end::Header-->
+
+      <!--begin::Sidebar-->
+      <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="light">
+        <!--begin::Sidebar Brand-->
+        <div class="sidebar-brand">
+          <!--begin::Brand Link-->
+          <a href="{{ route('dashboard') }}" class="brand-link">
+            <!--begin::Brand Image-->
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="brand-image opacity-100 shadow-sm"
+            >
+              <rect width="18" height="18" x="3" y="3" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M3 3 L12 12 L21 3 M21 21 L12 12 L3 21 M3 21 L12 12 L21 3 M12 12 L12 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <!--end::Brand Image-->
+            <!--begin::Brand Text-->
+            <span class="brand-text fw-light text-dark">Product Warehouse</span>
+            <!--end::Brand Text-->
+          </a>
+          <!--end::Brand Link-->
+        </div>
+        <!--end::Sidebar Brand-->
+        <!--begin::Sidebar Search-->
+        <div class="sidebar-search" role="search">
+          <label for="sidebar-search-input" class="visually-hidden">{{ __('Filter menu') }}</label>
+          <input
+            type="search"
+            id="sidebar-search-input"
+            class="form-control form-control-sm"
+            placeholder="{{ __('Filter menu...') }}"
+            autocomplete="off"
+            data-lte-toggle="sidebar-search"
+            data-lte-target="#navigation"
+          />
+        </div>
+        <!--end::Sidebar Search-->
+        <!--begin::Sidebar Wrapper-->
+        <div class="sidebar-wrapper">
+          <nav class="mt-2" aria-label="Main navigation">
+            <!--begin::Sidebar Menu-->
+            <ul
+              class="nav sidebar-menu flex-column text-dark"
+              data-lte-toggle="treeview"
+              data-accordion="false"
+              id="navigation"
+            >
+              <li class="nav-item {{ request()->routeIs('dashboard') ? 'menu-open' : '' }}">
+                <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                  <i class="nav-icon bi bi-speedometer"></i>
+                  <p>{{ __('Dashboard') }}</p>
+                </a>
+              </li>
+              <li class="nav-item {{ request()->routeIs('items.*') ? 'menu-open' : '' }}">
+                <a href="#" class="nav-link {{ request()->routeIs('items.*') ? 'active' : '' }}">
+                  <i class="nav-icon bi bi-box-seam-fill"></i>
+                  <p>{{ __('Data Barang') }}</p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="{{ route('items.index') }}" class="nav-link {{ request()->routeIs('items.index') ? 'active' : '' }}">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>{{ __('Daftar Barang') }}</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="{{ route('items.create') }}" class="nav-link {{ request()->routeIs('items.create') ? 'active' : '' }}">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>{{ __('Tambah Barang') }}</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item {{ request()->routeIs('transactions.in*') || request()->routeIs('transactions.out*') || request()->routeIs('transactions.correction*') ? 'menu-open' : '' }}">
+                <a href="#" class="nav-link {{ request()->routeIs('transactions.in*') || request()->routeIs('transactions.out*') || request()->routeIs('transactions.correction*') ? 'active' : '' }}">
+                  <i class="nav-icon bi bi-arrow-repeat"></i>
+                  <p>{{ __('Transaksi') }}</p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="{{ route('transactions.in') }}" class="nav-link {{ request()->routeIs('transactions.in') ? 'active' : '' }}">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>{{ __('Barang Masuk') }}</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="{{ route('transactions.out') }}" class="nav-link {{ request()->routeIs('transactions.out') ? 'active' : '' }}">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>{{ __('Barang Keluar') }}</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="{{ route('transactions.correction') }}" class="nav-link {{ request()->routeIs('transactions.correction') ? 'active' : '' }}">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>{{ __('Transaksi Koreksi') }}</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item {{ request()->routeIs('reports.*') ? 'menu-open' : '' }}">
+                <a href="{{ route('reports.monthly') }}" class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}">
+                  <i class="nav-icon bi bi-graph-up"></i>
+                  <p>{{ __('Rekap Bulanan') }}</p>
+                </a>
+              </li>
+            </ul>
+            <!--end::Sidebar Menu-->
+          </nav>
+        </div>
+        <!--end::Sidebar Wrapper-->
+      </aside>
+      <!--end::Sidebar-->
+
+      <!--begin::Main-->
+      <main class="app-main">
+        <div class="app-content-header">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-sm-6">
+                <h1 class="mb-0 fs-3">@yield('content_header_title', config('app.name'))</h1>
+              </div>
+              <div class="col-sm-6">
+                <nav aria-label="breadcrumb">
+                  <ol class="breadcrumb float-sm-end">
+                    @yield('breadcrumb')
+                  </ol>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app-content">
+          <div class="container-fluid">
+            @yield('content')
+          </div>
+        </div>
+      </main>
+      <!--end::Main-->
+
+      <!--begin::Footer-->
+      <footer class="app-footer">
+        <!--begin::To the end-->
+        <div class="float-end d-none d-sm-inline">Anything you want</div>
+        <!--end::To the end-->
+        <!--begin::Copyright-->
+        <strong>
+          Copyright &copy; {{ now()->year }} <a href="#" class="text-decoration-none">{{ config('app.name') }}</a>.
+        </strong>
+        {{ __('Hak cipta dilindungi undang-undang.') }}
+        <!--end::Copyright-->
+      </footer>
+      <!--end::Footer-->
+    </div>
+    <!--begin::Third Party Plugin(OverlayScrollbars)-->
+    <script
+      src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Third Party Plugin(OverlayScrollbars)--><!--begin::Required Plugin(popperjs for Bootstrap 5)-->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Required Plugin(popperjs for Bootstrap 5)--><!--begin::Required Plugin(Bootstrap 5)-->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Required Plugin(Bootstrap 5)-->    <!--begin::Required Plugin(AdminLTE)-->
+    <script src="{{ asset('vendor/adminlte/dist/js/adminlte.min.js') }}"></script>
+    <!--end::Required Plugin(AdminLTE)-->
+
+    <!-- jQuery (required by DataTables) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+
+    @stack('scripts')
+  </body>
+  <!--end::Body-->
 </html>

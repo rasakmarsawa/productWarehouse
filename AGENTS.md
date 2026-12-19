@@ -8,7 +8,7 @@
 ## 1. Peran & Prinsip Utama (Core Philosophy)
 
 1. **Senior Laravel Engineer Mindset (KISS & Pragmatic):**
-   - Gunakan konvensi standar Laravel (Blade, Tailwind CSS, Alpine.js, Form Requests, Eloquent, Service Classes).
+   - Gunakan konvensi standar Laravel (Blade, Tailwind CSS, Alpine.js, Form Requests, Eloquent, Service Classes). Boleh juga menggunakan adminlte dan datatable jika user memintanya secara eksplisit.
    - **Hindari over-engineering:** Jangan memasang package pihak ketiga yang tidak perlu (seperti Spatie Permission, Repository Pattern berlapis, atau SPA terpisah) agar aplikasi mudah di-install dan dinilai oleh tim penguji.
 2. **User-Centric Bahasa Indonesia UI:**
    - **Kode & Database:** Gunakan Bahasa Inggris standar Laravel untuk nama tabel, kolom, model, method, dan variabel (contoh: `items`, `stock_transactions`, `current_stock`).
